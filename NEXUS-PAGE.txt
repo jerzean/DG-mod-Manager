@@ -1,0 +1,59 @@
+NAME
+Dumpster Gang Mod Manager
+
+VERSION
+0.2.0
+
+SHORT DESCRIPTION
+A portable manager for Dumpster Gang. Install UE4SS, import Nexus ZIPs, check for known conflicts and potential overlaps, toggle mods, keep backups, and launch the game.
+
+DESCRIPTION
+[b]A simple way to manage your Dumpster Gang mods.[/b]
+
+Download the manager, extract it, and open DumpsterGang-ModManager.exe. It finds your Steam game folder, or you can choose it yourself.
+
+[b]Features[/b]
+[list]
+[*]One-click setup of the bundled UE4SS 4.0.0 loader and Blueprint helpers.
+[*]Bundled Dumpster Gang Mod API 0.1.0 for mods that need it.
+[*]Import ZIPs from Nexus manual downloads, including drag and drop.
+[*]Supports UE4SS Lua/C++ mods and PAK/IoStore replacement mods.
+[*]Enable, disable, remove and restore the last change.
+[*]Compatibility report for known player-limit conflicts, shared Lua hooks/hotkeys, file replacements and optional author conflict declarations.
+[*]Preview warnings before importing, enabling or launching; no silent changes to other mods.
+[*]Automatic file backups and recovery from interrupted operations.
+[*]Steam folder detection and a Launch Game button.
+[/list]
+
+[b]Quick start[/b]
+1. Extract this download and run DumpsterGang-ModManager.exe.
+2. Check the detected game folder, or click Browse.
+3. Close the game and click Install loader if UE4SS is not already installed.
+4. Download a mod using Nexus's Manual download button.
+5. Import the ZIP, review the changes and confirm.
+6. Launch the game with Steam running.
+
+No Nexus account sign-in inside the app, API key, or Premium membership is needed. The Browse Nexus button opens this game's Nexus page in your browser. The manager does not register for Mod Manager Download links.
+
+[b]Requirements[/b]
+Dumpster Gang for Windows, Windows 10/11 x64 and .NET Framework 4.8. Your account needs write access to the game folder. The manager is portable and does not need to remain open while playing.
+
+[b]Please read[/b]
+This is an experimental community release. ZIP archives only; no RAR/7z or FOMOD installers. Custom UE4SS mod folders and controlling lists are not supported. Check each mod author's requirements and conflicts. Updates merge files; supplied settings files replace matching files after backup. Shared API libraries are dependencies and do not appear as toggleable mods. Mods containing several differently named PAKs appear as separate rows.
+
+[b]Conflict detection in 0.2.0[/b]
+Click Check conflicts to see affected mods and evidence. Known/author-declared conflicts are distinguished from potential overlaps. Disabled mods are excluded. A shared Lua hook can be intentional; you may cancel or explicitly continue after reviewing a warning. No flags does not guarantee compatibility. Internal PAK/IoStore assets, compiled DLL behavior and dynamic Lua behavior cannot be inferred by this scanner. Optional author metadata adds asset and incompatibility declarations; see the included COMPATIBILITY.md.
+
+The manager passed 108 automated file-operation and compatibility checks. Startup and Steam folder detection were checked for 0.1.0; full interactive and in-game verification of this release remain pending. Individual mod compatibility and multiplayer behavior depend on the game/mod versions. It does not change gameplay by itself. The bundled loader/settings came from the Dumpster Gang setup targeting game 1.0.0 (7138), Steam build 27058657; later builds need their own compatibility checks.
+
+Disabled files and backups are stored in the game's .dgmm folder. Undo covers the latest operation and protects files edited afterward. Backups accumulate; the included README explains recovery and cleanup.
+
+[b]Credits and permissions[/b]
+UE4SS by the UE4SS contributors, MIT licensed. Dumpster Gang Mod API and the original manager code are MIT licensed. License notices are included. No game assets or executables are redistributed. This is unofficial and is not affiliated with the game developers or Nexus Mods.
+
+UPLOADER NOTES (do not paste this section into the description)
+Main file: DumpsterGang-ModManager-v0.2.0.zip
+Optional source file: DumpsterGang-ModManager-v0.2.0-source.zip
+Installation type: Manual download; extract and run the EXE.
+Category: Use an appropriate tools/utilities category available on the game page.
+Mark this as an initial/experimental release. Do not claim verified six-player multiplayer.

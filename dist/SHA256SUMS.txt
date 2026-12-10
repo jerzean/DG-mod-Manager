@@ -1,0 +1,3 @@
+9380cdb199c0a7d98f62fbb0efa1ef55f68c9df6762bcd9f9629dc0827468724  DumpsterGang-ModManager.exe
+f456a686e85a77cc2e510240d3550d7dbb8547494fd675d412d172ffb67526a4  DumpsterGang-ModManager-v0.2.0.zip
+388836e1b2777c4da734148aa70404c93fc885482f022748335aad536c2d2417  DumpsterGang-ModManager-v0.2.0-source.zip

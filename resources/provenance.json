@@ -1,0 +1,16 @@
+{
+  "ue4ss_release": "v4.0.0",
+  "official_archive_sha256": "251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45",
+  "files": {
+    "RaccoonGame/Binaries/Win64/dwmapi.dll": "21fafb3e49958e2b16721d57d5c1af3efcaaae6d91a430bb6124a67e80f5fb42",
+    "RaccoonGame/Binaries/Win64/ue4ss/LICENSE": "99e1d8f8b7cb68e8b2313380ae3b0c8115e39dfbc443fcf21fd67ab74ce1d57e",
+    "RaccoonGame/Binaries/Win64/ue4ss/Mods/BPML_GenericFunctions/Scripts/main.lua": "df87c361cdfc231ac8017ff9b930c323fac09f436ca4c41d48e952ff4b38d38f",
+    "RaccoonGame/Binaries/Win64/ue4ss/Mods/BPModLoaderMod/Scripts/main.lua": "40d02e6ca9441913b6be5f3c9b78c10af5769ba62f35d77f76e8c1e56e77ebd7",
+    "RaccoonGame/Binaries/Win64/ue4ss/Mods/BPModLoaderMod/load_order.txt": "e260b9b0d8d472ee3ebab77204c838f3d2aad8a9d5f08b9b8cb6b42b7b5418b9",
+    "RaccoonGame/Binaries/Win64/ue4ss/Mods/shared/DumpsterGangAPI/DumpsterGangAPI.lua": "7b25fafb50b9f8ba70551ad84dc8c179b7067b0bb5e6660ff0aa87a852f4fa06",
+    "RaccoonGame/Binaries/Win64/ue4ss/Mods/shared/DumpsterGangAPI/LICENSE": "d27352e8d83b325ed770446d42c01a6fd967917eefb10038b0e208e9d716f5c9",
+    "RaccoonGame/Binaries/Win64/ue4ss/Mods/shared/UEHelpers/UEHelpers.lua": "7476f02eef0c87bfeab169f2ffe2e704363faeaae4bf9f1bda574b1e34f4a0e9",
+    "RaccoonGame/Binaries/Win64/ue4ss/UE4SS-settings.ini": "c96a3b1ac2f29f4aca3c72198eb557075ee30fc1d1186c332a025a8d2e66bd48",
+    "RaccoonGame/Binaries/Win64/ue4ss/UE4SS.dll": "3843d81a8280096b0de3c750eebf15507e374c250dc551cbf07e7be7acc1e2ba"
+  }
+}
