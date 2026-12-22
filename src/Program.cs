@@ -13,8 +13,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Dumpster Gang Mod Manager")]
 [assembly: AssemblyDescription("Portable ZIP mod manager for Dumpster Gang")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.2.2.0")]
+[assembly: AssemblyFileVersion("0.2.2.0")]
 namespace DumpsterGangManager
 {
     static class Program
@@ -41,10 +41,11 @@ namespace DumpsterGangManager
         Manager manager;
         CompatibilityReport compatibility = new CompatibilityReport();
         bool busy;
-        Button toggle, remove, install, undo, api;
+        Button toggle, remove, install, undo, api, upgrade;
+        readonly Label buildInfo = new Label();
         public MainWindow(string initial)
         {
-            Text = "Dumpster Gang Mod Manager  •  0.2.0"; Size = new Size(1100, 750); MinimumSize = new Size(1040, 690);
+            Text = "Dumpster Gang Mod Manager  /  0.2.2"; Size = new Size(1100, 750); MinimumSize = new Size(1040, 690);
             StartPosition = FormStartPosition.CenterScreen; Font = new Font("Segoe UI", 10); BackColor = Color.FromArgb(20, 23, 28); ForeColor = ink;
             Icon = SystemIcons.Application;
             var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(28, 22, 28, 20), ColumnCount = 1, RowCount = 8 };
@@ -59,7 +60,13 @@ namespace DumpsterGangManager
             Controls.Add(layout);
             var header = new Panel { Dock = DockStyle.Fill };
             header.Controls.Add(new Label { Text = "DUMPSTER GANG", Font = new Font("Segoe UI Semibold", 23), ForeColor = amber, AutoSize = true, Location = new Point(0, 0) });
-            header.Controls.Add(new Label { Text = "MOD MANAGER   /   0.2.0", Font = new Font("Segoe UI", 9), ForeColor = Color.Silver, AutoSize = true, Location = new Point(3, 43) });
+            header.Controls.Add(new Label { Text = "MOD MANAGER   /   0.2.2", Font = new Font("Segoe UI", 9), ForeColor = Color.Silver, AutoSize = true, Location = new Point(3, 43) });
+            buildInfo.Location = new Point(315, 6); buildInfo.Size = new Size(395, 52);
+            buildInfo.TextAlign = ContentAlignment.MiddleLeft;
+            header.Controls.Add(buildInfo);
+            upgrade = Button("Update Six Players", async delegate { await UpgradeSixPlayers(); }, true);
+            upgrade.Location = new Point(720, 11);
+            header.Controls.Add(upgrade);
             layout.Controls.Add(header);
             var paths = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 2, Margin = new Padding(0) };
             paths.RowStyles.Add(new RowStyle(SizeType.Absolute, 20)); paths.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
@@ -172,7 +179,16 @@ namespace DumpsterGangManager
         {
             try
             {
+                upgrade.Enabled = false;
+                buildInfo.Text = "";
                 list.Items.Clear();
+                if (manager != null)
+                {
+                    int previousLimit;
+                    var state = manager.SixPlayersState(out previousLimit);
+                    buildInfo.Text = manager.BuildLabel() + "\nSix Players  /  " + state;
+                    upgrade.Enabled = !busy && previousLimit != 0;
+                }
                 var mods = manager == null ? new List<Mod>() : manager.Scan();
                 compatibility = manager == null ? new CompatibilityReport() : manager.CheckCompatibility();
                 foreach (var mod in mods)
@@ -234,6 +250,25 @@ namespace DumpsterGangManager
                 using (var output = File.Create(file)) resource.CopyTo(output);
             }
             return file;
+        }
+        async Task UpgradeSixPlayers()
+        {
+            if (!NeedGame()) return;
+            int limit;
+            manager.SixPlayersState(out limit);
+            if (limit == 0) { RefreshMods(); return; }
+            string prompt = manager.BuildLabel() + "\n\nUpdate Six Players to " + Manager.SixPlayersVersion + " for game " + Manager.SupportedGame + "?\nOnly the Lua script will change. Undo last change restores it.\nHost a new lobby after restarting the game.";
+            bool preserve = true;
+            if (limit != 6)
+            {
+                var choice = MessageBox.Show(this, prompt + "\n\nKeep your custom limit of " + limit +
+                    " players?\nYes keeps " + limit + " (experimental). No resets to 6.\nCancel leaves the mod unchanged.",
+                    "Update Six Players", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button3);
+                if (choice == DialogResult.Cancel) return;
+                preserve = choice == DialogResult.Yes;
+            }
+            else if (!Confirm(prompt)) return;
+            await Work("Updated Six Players to " + Manager.SixPlayersVersion, delegate { manager.UpdateSixPlayers(limit, preserve); });
         }
         async Task InstallLoader()
         {

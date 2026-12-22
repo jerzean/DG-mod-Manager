@@ -1,4 +1,4 @@
-# Compatibility checks in 0.2.0
+# Compatibility checks in 0.2.1
 
 The manager checks the enabled set when refreshing, before launching, and before installing or enabling a mod. **Check conflicts** opens a scrollable report. Red **Conflict** rows indicate known or author-declared conflicts. Amber **Warning** rows indicate possible interactions. **Limited scan** means important behavior could not be inspected. **No flags\*** means only that these checks found nothing; it is never a guarantee that mods will work together.
 
@@ -8,7 +8,7 @@ When an import or enable operation would leave conflicts or warnings, the manage
 
 - **Known player-limit conflict:** `DumpsterGangSixPlayers` and `DGSixPlayersExample` enabled together. Use one player-limit mod at a time.
 - **Potential player-limit conflict:** another Lua mod containing a `:setPlayerLimit(...)` or `.setPlayerLimit(...)` call alongside a known player-limit mod or another matching script.
-- **Shared Unreal function hooks:** literal targets in `RegisterHook("/Script/...:Function", ...)` or the API's `mod:hook("...", ...)`. Two mods hooking a function can work correctly together; this is a warning, not proof of incompatibility.
+- **Shared Unreal function hooks:** literal targets in `RegisterHook("/Script/...:Function", ...)` or `installHook("/Script/...:Function", ...)` or the API's `mod:hook("...", ...)`. Two mods hooking a function can work correctly together; this is a warning, not proof of incompatibility.
 - **Shared hotkeys:** literal `RegisterKeyBind(Key.X, function...)` and literal modifier lists. `F8` differs from `Ctrl+F8`; ordering of modifiers does not matter.
 - **File replacements during ZIP import:** an incoming file differs from one already at its destination. This can be a normal update or a collision with another package. The report shows the destination. Identical bytes and manager-generated load-list/enable markers do not generate replacement warnings. The manager cannot reconstruct old package ownership after files have already been overwritten or merged.
 - **Duplicate active/stored copies**, malformed compatibility manifests, and incomplete scan coverage.

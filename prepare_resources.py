@@ -24,6 +24,9 @@ api_path = bin_dir + 'ue4ss/Mods/shared/DumpsterGangAPI/DumpsterGangAPI.lua'
 files[api_path] = api / api_path
 files[bin_dir + 'ue4ss/Mods/shared/DumpsterGangAPI/LICENSE'] = api / 'LICENSE'
 (root / 'resources').mkdir(exist_ok=True)
+script = (base / 'source/DumpsterGangSixPlayers/Scripts/main.lua').read_bytes()
+assert hashlib.sha256(script).hexdigest() in (root / 'src/GameBuild.cs').read_text()
+(root / 'resources/SixPlayers.lua').write_bytes(script)
 with ZipFile(root / 'resources/loader.zip', 'w', ZIP_DEFLATED) as z:
     for name, path in sorted(files.items()):
         z.write(path, name)
@@ -31,6 +34,7 @@ with ZipFile(root / 'resources/api.zip', 'w', ZIP_DEFLATED) as z:
     z.write(api / api_path, api_path)
     z.write(api / 'LICENSE', bin_dir + 'ue4ss/Mods/shared/DumpsterGangAPI/LICENSE')
 (root / 'resources/provenance.json').write_text(json.dumps({
+    'six_players_sha256': hashlib.sha256(script).hexdigest(),
     'ue4ss_release': 'v4.0.0',
     'official_archive_sha256': '251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45',
     'files': {n: hashlib.sha256(p.read_bytes()).hexdigest() for n, p in sorted(files.items())}

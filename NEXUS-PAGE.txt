@@ -2,7 +2,7 @@ NAME
 Dumpster Gang Mod Manager
 
 VERSION
-0.2.0
+0.2.2
 
 SHORT DESCRIPTION
 A portable manager for Dumpster Gang. Install UE4SS, import Nexus ZIPs, check for known conflicts and potential overlaps, toggle mods, keep backups, and launch the game.
@@ -11,6 +11,9 @@ DESCRIPTION
 [b]A simple way to manage your Dumpster Gang mods.[/b]
 
 Download the manager, extract it, and open DumpsterGang-ModManager.exe. It finds your Steam game folder, or you can choose it yourself.
+
+[b]Game 1.0.2.1 (Steam 27465015)[/b]
+The header shows your build and Six Players version. Close the game and click Update Six Players to upgrade 0.1.0 or 0.2.0 to 0.2.1. If you changed only the player limit, keep it or reset to six. Manually merge other edits. The upgrade preserves disabled status and supports Undo. Enable the mod and host a new lobby. New users can import the Six Players 0.2.1 ZIP separately.
 
 [b]Features[/b]
 [list]
@@ -41,10 +44,10 @@ Dumpster Gang for Windows, Windows 10/11 x64 and .NET Framework 4.8. Your accoun
 [b]Please read[/b]
 This is an experimental community release. ZIP archives only; no RAR/7z or FOMOD installers. Custom UE4SS mod folders and controlling lists are not supported. Check each mod author's requirements and conflicts. Updates merge files; supplied settings files replace matching files after backup. Shared API libraries are dependencies and do not appear as toggleable mods. Mods containing several differently named PAKs appear as separate rows.
 
-[b]Conflict detection in 0.2.0[/b]
+[b]Conflict detection in 0.2.1[/b]
 Click Check conflicts to see affected mods and evidence. Known/author-declared conflicts are distinguished from potential overlaps. Disabled mods are excluded. A shared Lua hook can be intentional; you may cancel or explicitly continue after reviewing a warning. No flags does not guarantee compatibility. Internal PAK/IoStore assets, compiled DLL behavior and dynamic Lua behavior cannot be inferred by this scanner. Optional author metadata adds asset and incompatibility declarations; see the included COMPATIBILITY.md.
 
-The manager passed 108 automated file-operation and compatibility checks. Startup and Steam folder detection were checked for 0.1.0; full interactive and in-game verification of this release remain pending. Individual mod compatibility and multiplayer behavior depend on the game/mod versions. It does not change gameplay by itself. The bundled loader/settings came from the Dumpster Gang setup targeting game 1.0.0 (7138), Steam build 27058657; later builds need their own compatibility checks.
+A separate local copy of Steam build 27465015 loaded UE4SS and Six Players 0.2.1 with all five hooks registered. Native checks read back six for local capacity and MaxPlayers constructor arguments, while CurrentPlayers stayed unchanged. No online session was created by these checks. Manager tests cover ZIP import, upgrades from both older releases, preserved custom limits and disabled status, Undo, build detection and conflict detection. Full interactive testing, online listings, six-player joining and mission travel remain unverified.
 
 Disabled files and backups are stored in the game's .dgmm folder. Undo covers the latest operation and protects files edited afterward. Backups accumulate; the included README explains recovery and cleanup.
 
@@ -52,8 +55,8 @@ Disabled files and backups are stored in the game's .dgmm folder. Undo covers th
 UE4SS by the UE4SS contributors, MIT licensed. Dumpster Gang Mod API and the original manager code are MIT licensed. License notices are included. No game assets or executables are redistributed. This is unofficial and is not affiliated with the game developers or Nexus Mods.
 
 UPLOADER NOTES (do not paste this section into the description)
-Main file: DumpsterGang-ModManager-v0.2.0.zip
-Optional source file: DumpsterGang-ModManager-v0.2.0-source.zip
+Main file: DumpsterGang-ModManager-v0.2.2.zip
+Optional source file: DumpsterGang-ModManager-v0.2.2-source.zip
 Installation type: Manual download; extract and run the EXE.
 Category: Use an appropriate tools/utilities category available on the game page.
 Mark this as an initial/experimental release. Do not claim verified six-player multiplayer.

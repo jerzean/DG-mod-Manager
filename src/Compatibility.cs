@@ -255,7 +255,7 @@ namespace DumpsterGangManager
                 if (i >= 3 && (t[i - 1].Value == ":" || t[i - 1].Value == ".") && t[i - 3].Value == "function") continue;
                 string name = t[i].Value;
                 if (name == "setPlayerLimit" && i > 0 && (t[i - 1].Value == ":" || t[i - 1].Value == ".")) probe.PlayerLimit = true;
-                if (name == "RegisterHook" || (name == "hook" && i > 0 && t[i - 1].Value == ":"))
+                if (name == "RegisterHook" || name == "installHook" || (name == "hook" && i > 0 && t[i - 1].Value == ":"))
                 {
                     if (i + 3 < t.Count && t[i + 2].String && t[i + 3].Value == ",")
                     {

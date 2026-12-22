@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-VERSION = '0.2.0'
+VERSION = '0.2.2'
 exe = DIST / ('v' + VERSION) / 'DumpsterGang-ModManager.exe'
 assert exe.is_file(), 'Run build.ps1 first'
 licenses = ROOT / 'licenses'
@@ -21,6 +21,7 @@ for folder in ['src', 'resources', 'licenses']:
     source.update({p.relative_to(ROOT).as_posix(): p for p in (ROOT / folder).rglob('*') if p.is_file()})
 source['tests/Tests.cs'] = ROOT / 'tests/Tests.cs'
 source['tests/CompatibilityTests.cs'] = ROOT / 'tests/CompatibilityTests.cs'
+source.update({p.relative_to(ROOT).as_posix(): p for p in (ROOT / 'tests/fixtures').glob('SixPlayers-v*.lua')})
 for suffix, files in [('', release), ('-source', source)]:
     target = DIST / f'DumpsterGang-ModManager-v{VERSION}{suffix}.zip'
     hashes = '\n'.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {name}' for name, path in sorted(files.items())) + '\n'
@@ -32,4 +33,10 @@ for suffix, files in [('', release), ('-source', source)]:
         assert z.testzip() is None
         assert not any('runtime/' in n or 'RaccoonGame-Win64-Shipping.exe' in n for n in z.namelist())
     print(f'{target.name}: {target.stat().st_size:,} bytes')
-(DIST / 'SHA256SUMS.txt').write_text('\n'.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}' for p in [exe, DIST / f'DumpsterGang-ModManager-v{VERSION}.zip', DIST / f'DumpsterGang-ModManager-v{VERSION}-source.zip']) + '\n')
+artifacts = [DIST / f'DumpsterGang-ModManager-v{VERSION}.zip', exe, DIST / f'DumpsterGang-ModManager-v{VERSION}-source.zip']
+for algo in (hashlib.sha256, hashlib.md5):
+    sums = ''.join(f'{algo(p.read_bytes()).hexdigest()}  {p.relative_to(DIST).as_posix()}\n' for p in artifacts)
+    (DIST / f'{algo().name.upper()}SUMS-v{VERSION}.txt').write_text(sums)
+    if algo == hashlib.sha256:
+        (DIST / 'SHA256SUMS.txt').write_text(sums)
+    print(sums.strip())
